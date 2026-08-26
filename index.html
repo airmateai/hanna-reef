@@ -31,19 +31,25 @@ header{
   padding:26px 5vw;
   mix-blend-mode:difference;
   color:#fff;
-  opacity:0;transition:opacity .6s ease;
-  pointer-events:none;
 }
-header.visible{opacity:1;pointer-events:auto;}
-.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.12em;font-weight:500;}
-.nav-links{display:flex;gap:38px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;letter-spacing:.16em;font-weight:500;
+}
+.nav-logo b{font-weight:600;}
+.nav-links{display:flex;gap:38px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;}
 .nav-links a{opacity:.85;transition:opacity .2s;}
 .nav-links a:hover{opacity:1;}
 @media(max-width:640px){.nav-links{display:none;}}
 
-/* HERO */
-.hero{
+/* HERO — sección alta con vídeo "pinned" que solo avanza con el scroll */
+.hero-wrap{
   position:relative;
+  height:280vh; /* espacio de scroll durante el cual el vídeo "reproduce" */
+}
+.hero{
+  position:sticky;
+  top:0;
   height:100vh;
   overflow:hidden;
   background:var(--olive);
@@ -65,7 +71,7 @@ header.visible{opacity:1;pointer-events:auto;}
 }
 .hero-scrim{
   position:absolute;inset:0;
-  background:linear-gradient(180deg, rgba(50,43,28,.15) 0%, rgba(50,43,28,.05) 40%, rgba(50,43,28,.65) 100%);
+  background:linear-gradient(180deg, rgba(50,43,28,.25) 0%, rgba(50,43,28,.05) 40%, rgba(50,43,28,.7) 100%);
 }
 .hero-content{
   position:relative;z-index:2;
@@ -75,12 +81,23 @@ header.visible{opacity:1;pointer-events:auto;}
   color:var(--cream);
   will-change:transform,opacity;
 }
-.hero-logo{
-  width:min(58vw,420px);
-  filter:drop-shadow(0 4px 30px rgba(0,0,0,.25));
+.hero-logotype{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+  line-height:.92;
+  font-size:clamp(58px,11vw,150px);
+  letter-spacing:.02em;
+  filter:drop-shadow(0 4px 30px rgba(0,0,0,.3));
+}
+.hero-logotype .reef{
+  display:block;
+  margin-top:.18em;
+  font-size:.28em;
+  letter-spacing:.5em;
+  font-weight:400;
 }
 .hero-tag{
-  margin-top:22px;
+  margin-top:26px;
   font-size:11.5px;
   letter-spacing:.32em;
   text-transform:uppercase;
@@ -94,6 +111,7 @@ header.visible{opacity:1;pointer-events:auto;}
   color:var(--cream);
   opacity:.75;
   font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  transition:opacity .4s ease;
 }
 .scroll-cue .line{width:1px;height:34px;background:currentColor;opacity:.6;animation:scrollpulse 1.8s ease-in-out infinite;}
 @keyframes scrollpulse{0%,100%{transform:scaleY(.4);opacity:.3;}50%{transform:scaleY(1);opacity:.8;}}
@@ -201,7 +219,7 @@ footer a:hover{color:var(--cream);}
 <body>
 
 <header id="site-header">
-  <div class="nav-logo">HANNA REEF</div>
+  <div class="nav-logo">HANNA <b>REEF</b></div>
   <nav class="nav-links">
     <a href="#manifiesto">Manifiesto</a>
     <a href="#productos">Productos</a>
@@ -209,19 +227,21 @@ footer a:hover{color:var(--cream);}
   </nav>
 </header>
 
-<section class="hero" id="hero">
-  <div class="hero-media" id="hero-media">
-    <video autoplay muted loop playsinline poster="img/hero-poster.jpg">
-      <source src="img/hero-video.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="hero-scrim"></div>
-  <div class="hero-content" id="hero-content">
-    <img class="hero-logo" src="img/logo-hanna-reef.jpeg" alt="Hanna Reef">
-    <div class="hero-tag">Bolsos de crochet hechos a mano</div>
-  </div>
-  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
-</section>
+<div class="hero-wrap" id="hero-wrap">
+  <section class="hero" id="hero">
+    <div class="hero-media" id="hero-media">
+      <video id="hero-video" muted playsinline preload="auto" poster="img/hero-poster.jpg">
+        <source src="img/hero-video.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="hero-content" id="hero-content">
+      <div class="hero-logotype">HANNA<span class="reef">REEF</span></div>
+      <div class="hero-tag">Bolsos de crochet hechos a mano</div>
+    </div>
+    <div class="scroll-cue" id="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+  </section>
+</div>
 
 <section class="section manifesto" id="manifiesto">
   <div class="section-eyebrow">La marca</div>
@@ -261,25 +281,38 @@ footer a:hover{color:var(--cream);}
 </footer>
 
 <script>
-const header = document.getElementById('site-header');
+const heroWrap = document.getElementById('hero-wrap');
 const heroMedia = document.getElementById('hero-media');
 const heroContent = document.getElementById('hero-content');
-const heroHeight = () => window.innerHeight;
+const scrollCue = document.getElementById('scroll-cue');
+const video = document.getElementById('hero-video');
+
+let videoReady = false;
+video.addEventListener('loadedmetadata', () => { videoReady = true; });
+// Aseguramos que el vídeo esté "pausado en el sitio" — solo avanza si el usuario hace scroll.
+video.addEventListener('canplay', () => { video.pause(); });
 
 function onScroll(){
-  const y = window.scrollY;
-  const h = heroHeight();
-  const p = Math.min(y / h, 1); // progreso 0→1 dentro del hero
+  const rect = heroWrap.getBoundingClientRect();
+  const scrollable = heroWrap.offsetHeight - window.innerHeight;
+  const y = -rect.top;
+  const p = Math.min(Math.max(y / scrollable, 0), 1); // progreso 0→1 a lo largo de todo el hero-wrap
 
-  // Efecto cinemático: el fondo hace zoom lento mientras el logo se aleja/desvanece
-  const scale = 1 + p * 0.18;
+  // El vídeo avanza fotograma a fotograma solo mientras el usuario desliza hacia abajo.
+  if (videoReady && video.duration) {
+    video.currentTime = p * video.duration;
+  }
+
+  // Zoom cinemático + logo desvaneciéndose en el primer tramo del scroll
+  const pIntro = Math.min(p / 0.35, 1); // el logo se disuelve en el primer 35% del recorrido
+  const scale = 1 + p * 0.15;
   heroMedia.style.transform = `scale(${scale})`;
-  heroContent.style.transform = `translateY(${p * -60}px) scale(${1 - p * 0.08})`;
-  heroContent.style.opacity = String(1 - p * 1.15);
-
-  header.classList.toggle('visible', y > h * 0.75);
+  heroContent.style.transform = `translateY(${pIntro * -60}px) scale(${1 - pIntro * 0.08})`;
+  heroContent.style.opacity = String(1 - pIntro * 1.15);
+  scrollCue.style.opacity = String(1 - pIntro * 1.5);
 }
 window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
 onScroll();
 </script>
 

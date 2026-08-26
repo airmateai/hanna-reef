@@ -1,0 +1,34 @@
+PROMPTS DE FOTOS ESTILO "REALISTA, TOMADA CON IPHONE" — HANNA REEF
+(para generar con cualquier modelo de imagen: Midjourney, DALL-E, Flux, etc.)
+
+1. Producto en mano, luz natural
+iPhone photo, natural daylight, close-up of a hand casually holding an olive-green crochet bag by its handle, standing outdoors near a rocky coastline, soft shadow, slightly candid framing, visible small round gold tag engraved "HANNA REEF" on the bag, realistic skin texture, no filter, shot on iPhone 15 Pro, shallow depth of field, warm afternoon light
+
+2. Flatlay editorial
+iPhone flatlay photo, top-down view, olive-green crochet bag resting on a light sand-colored linen cloth next to a few seashells and a ball of raw wool yarn, soft natural window light, minimal styling, slight grain, realistic amateur editorial photography, muted warm tones
+
+3. Detalle de la textura del crochet
+Extreme close-up iPhone macro photo of hand-crocheted wool texture, olive-green yarn, visible stitch pattern, soft natural side light, shallow depth of field, slightly out of focus background, realistic fiber detail, no text, no logo
+
+4. Chapa dorada en detalle
+iPhone macro photo, extreme close-up of a small round gold metal tag engraved "HANNA REEF" attached to a crocheted wool bag strap, warm sunlight reflection on the metal, soft blurred olive wool texture in background, realistic product photography, shallow depth of field
+
+5. Lifestyle en la calle
+Candid iPhone street style photo, young woman walking away from camera, olive-green crochet bag hanging over her shoulder, natural motion blur, warm golden hour light, cobblestone street, realistic candid fashion photography, no visible face, soft grain
+
+6. En el charco de marea (conecta con el vídeo del hero)
+iPhone photo, close-up of an olive-green crochet bag resting on a wet rock beside a natural tide pool, gentle water ripples reflecting golden hour light, sea foam nearby, realistic beach photography, shallow depth of field, warm muted tones, slight lens flare
+
+7. Detalle de manos tejiendo
+iPhone photo, close-up of hands crocheting olive-green wool with a wooden hook, seated outdoors near a window with soft natural light, cozy realistic lifestyle photography, shallow depth of field, warm tones, no face visible
+
+8. Bolso colgado, fondo minimalista
+iPhone product photo, olive-green crochet bag hanging from a single wooden peg on a plain cream-colored wall, soft natural side light casting a subtle shadow, minimal editorial styling, realistic, shallow depth of field
+
+9. Sobre una silla de mimbre, escena de casa
+iPhone lifestyle photo, olive-green crochet bag placed on a rattan chair on a sunlit terrace, potted plants softly out of focus in the background, warm natural afternoon light, realistic candid home styling photo, slight grain
+
+10. Detalle asa/costura
+iPhone macro photo, close-up of the handle and stitching detail of a hand-crocheted olive-green wool bag, natural soft light, visible fiber texture, shallow depth of field, realistic product detail shot, no text
+
+NOTA: usa siempre "iPhone photo" / "shot on iPhone" + "realistic, no filter, slight grain" — ayuda a que el generador evite el aspecto "renderizado" y saque textura de foto real.
