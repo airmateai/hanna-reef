@@ -218,7 +218,7 @@ footer a:hover{color:var(--cream);}
 
 <section class="hero" id="hero">
   <div class="hero-media">
-    <video autoplay muted loop playsinline poster="img/hero-poster.jpg">
+    <video id="hero-video" autoplay muted loop playsinline webkit-playsinline="true" x5-playsinline="true" preload="auto" poster="img/hero-poster.jpg">
       <source src="img/hero-video.mp4" type="video/mp4">
     </video>
   </div>
@@ -230,7 +230,6 @@ footer a:hover{color:var(--cream);}
 </section>
 
 <section class="section manifesto" id="manifiesto">
-  <div class="section-eyebrow">La marca</div>
   <h2>Cada puntada, <em>hecha a mano</em>.<br>Cada bolso, una pieza única.</h2>
   <p>Hanna Reef nace de la lana, el tiempo y la paciencia del crochet. Cada pieza se teje a mano, sin prisa, pensada para durar y para acompañar. Una marca pequeña con una idea simple: crear con cuidado lo que otros hacen en cadena.</p>
   <div class="signature">— By Hanna Huusela</div>
@@ -284,6 +283,19 @@ function onScroll(){
 }
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+// Refuerzo del autoplay en móvil: algunos navegadores (iOS Safari con Modo de bajo consumo,
+// políticas de datos, etc.) ignoran el atributo autoplay — forzamos play() por JS y,
+// si aun así lo bloquean, reintentamos en el primer toque del usuario.
+const heroVideo = document.getElementById('hero-video');
+if (heroVideo) {
+  heroVideo.muted = true;
+  heroVideo.playsInline = true;
+  const tryPlay = () => heroVideo.play().catch(() => {});
+  tryPlay();
+  document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+  document.addEventListener('click', tryPlay, { once: true });
+}
 </script>
 
 </body>
