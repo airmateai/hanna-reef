@@ -37,10 +37,16 @@ header{
   font-size:19px;letter-spacing:.16em;font-weight:500;
 }
 .nav-logo b{font-weight:600;}
-.nav-links{display:flex;gap:38px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:38px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;}
 .nav-links a{opacity:.85;transition:opacity .2s;}
 .nav-links a:hover{opacity:1;}
-@media(max-width:640px){.nav-links{display:none;}}
+@media(max-width:640px){.nav-links a{display:none;}}
+.lang-toggle{
+  background:none;border:1px solid currentColor;color:inherit;
+  font-family:'Jost',sans-serif;font-size:10.5px;letter-spacing:.12em;font-weight:500;
+  padding:6px 12px;cursor:pointer;opacity:.9;
+}
+.lang-toggle:hover{opacity:1;}
 
 /* HERO — vídeo fijo en loop, sin depender del scroll */
 .hero{
@@ -98,6 +104,15 @@ header{
   text-transform:uppercase;
   color:var(--cream);
   opacity:.82;
+}
+.hero-tagline{
+  margin-top:14px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:16px;
+  letter-spacing:.06em;
+  color:var(--cream);
+  opacity:.75;
 }
 /* SECTIONS */
 .section{padding:130px 5vw;max-width:1080px;margin:0 auto;}
@@ -210,9 +225,10 @@ footer a:hover{color:var(--cream);}
 <header id="site-header">
   <div class="nav-logo">HANNA <b>REEF</b></div>
   <nav class="nav-links">
-    <a href="#manifiesto">Manifiesto</a>
-    <a href="#productos">Productos</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#manifiesto" data-i18n="nav_manifesto">Manifiesto</a>
+    <a href="#productos" data-i18n="nav_products">Productos</a>
+    <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+    <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
   </nav>
 </header>
 
@@ -225,13 +241,14 @@ footer a:hover{color:var(--cream);}
   <div class="hero-scrim"></div>
   <div class="hero-content">
     <div class="hero-logotype">HANNA<span class="reef">REEF</span></div>
-    <div class="hero-tag">Bolsos de crochet hechos a mano</div>
+    <div class="hero-tag" data-i18n="hero_tag">Bolsos de crochet hechos a mano</div>
+    <div class="hero-tagline">Islas volcánicas 𓂃 crochet hecho a mano 𓇼</div>
   </div>
 </section>
 
 <section class="section manifesto" id="manifiesto">
-  <h2>Cada puntada, <em>hecha a mano</em>.<br>Cada bolso, una pieza única.</h2>
-  <p>Hanna Reef nace de la lana, el tiempo y la paciencia del crochet. Cada pieza se teje a mano, sin prisa, pensada para durar y para acompañar. Una marca pequeña con una idea simple: crear con cuidado lo que otros hacen en cadena.</p>
+  <h2 data-i18n="manifesto_h2">Cada puntada, <em>hecha a mano</em>.<br>Cada bolso, una pieza única.</h2>
+  <p data-i18n="manifesto_p">Hanna Reef nace del hilo tubular de algodón, el tiempo y la paciencia del crochet. Cada pieza se teje a mano, sin prisa, pensada para durar y para acompañar. Una marca pequeña con una idea simple: crear con cuidado lo que otros hacen en cadena.</p>
   <div class="signature">— By Hanna Huusela</div>
 </section>
 
@@ -241,28 +258,28 @@ footer a:hover{color:var(--cream);}
     <img class="g2" src="img/gal-03-rattan.jpeg" alt="Bolso Hanna Reef sobre una silla de mimbre">
     <img class="g3" src="img/gal-04-hand.jpeg" alt="Bolso Hanna Reef sujetado a mano">
     <img class="g4" src="img/gal-05-tag.jpeg" alt="Detalle de la chapa dorada Hanna Reef">
-    <img class="g5" src="img/gal-02-texture.jpeg" alt="Textura del crochet de lana">
+    <img class="g5" src="img/gal-02-texture.jpeg" alt="Textura del crochet de hilo tubular de algodón">
     <img class="g6" src="img/gal-06-flatlay.jpeg" alt="Bolso Hanna Reef en composición flatlay">
   </div>
 </section>
 
 <section class="section products" id="productos">
-  <div class="section-eyebrow">Colección</div>
-  <h2>La primera colección<br>está <em>en camino</em>.</h2>
+  <div class="section-eyebrow" data-i18n="products_eyebrow">Colección</div>
+  <h2 data-i18n="products_h2">La primera colección<br>está <em>en camino</em>.</h2>
   <div class="products-grid">
-    <div class="product-card"><div class="mark">01</div><div class="lbl">Coming soon</div></div>
-    <div class="product-card"><div class="mark">02</div><div class="lbl">Coming soon</div></div>
-    <div class="product-card"><div class="mark">03</div><div class="lbl">Coming soon</div></div>
+    <div class="product-card"><div class="mark">01</div><div class="lbl" data-i18n="coming_soon">Coming soon</div></div>
+    <div class="product-card"><div class="mark">02</div><div class="lbl" data-i18n="coming_soon">Coming soon</div></div>
+    <div class="product-card"><div class="mark">03</div><div class="lbl" data-i18n="coming_soon">Coming soon</div></div>
   </div>
-  <p class="products-note">Cada bolso se hace a mano, uno a uno — por eso nos tomamos el tiempo de hacerlo bien antes de lanzar la primera colección.</p>
+  <p class="products-note" data-i18n="products_note">Cada bolso se hace a mano, uno a uno — por eso nos tomamos el tiempo de hacerlo bien antes de lanzar la primera colección.</p>
 </section>
 
 <div class="cta" id="contacto">
-  <h2>Sé la primera en saberlo</h2>
-  <p>Déjanos tu email y te avisamos en cuanto lancemos la primera colección de Hanna Reef.</p>
-  <form onsubmit="event.preventDefault(); document.getElementById('cta-msg').textContent='¡Gracias! Te avisaremos en cuanto lancemos.';">
-    <input type="email" required placeholder="Tu email">
-    <button type="submit">Avisarme</button>
+  <h2 data-i18n="cta_h2">Sé la primera en saberlo</h2>
+  <p data-i18n="cta_p">Déjanos tu email y te avisamos en cuanto lancemos la primera colección de Hanna Reef.</p>
+  <form onsubmit="event.preventDefault(); document.getElementById('cta-msg').textContent=T.cta_success[LANG];">
+    <input type="email" required placeholder="Tu email" id="cta-email" data-i18n-placeholder="cta_placeholder">
+    <button type="submit" data-i18n="cta_button">Avisarme</button>
   </form>
   <div class="cta-msg" id="cta-msg"></div>
 </div>
@@ -273,6 +290,43 @@ footer a:hover{color:var(--cream);}
 </footer>
 
 <script>
+// ═══ Traducción ES/EN ═══
+const T = {
+  nav_manifesto: { es: 'Manifiesto', en: 'Manifesto' },
+  nav_products: { es: 'Productos', en: 'Products' },
+  nav_contact: { es: 'Contacto', en: 'Contact' },
+  hero_tag: { es: 'Bolsos de crochet hechos a mano', en: 'Handmade crochet bags' },
+  manifesto_h2: { es: 'Cada puntada, <em>hecha a mano</em>.<br>Cada bolso, una pieza única.', en: 'Every stitch, <em>made by hand</em>.<br>Every bag, a one-of-a-kind piece.' },
+  manifesto_p: { es: 'Hanna Reef nace del hilo tubular de algodón, el tiempo y la paciencia del crochet. Cada pieza se teje a mano, sin prisa, pensada para durar y para acompañar. Una marca pequeña con una idea simple: crear con cuidado lo que otros hacen en cadena.', en: 'Hanna Reef is born from tubular cotton yarn, time, and the patience of crochet. Each piece is hand-woven, unhurried, made to last and to accompany you. A small brand with a simple idea: to carefully craft what others mass-produce.' },
+  products_eyebrow: { es: 'Colección', en: 'Collection' },
+  products_h2: { es: 'La primera colección<br>está <em>en camino</em>.', en: 'The first collection<br>is <em>on its way</em>.' },
+  coming_soon: { es: 'Coming soon', en: 'Coming soon' },
+  products_note: { es: 'Cada bolso se hace a mano, uno a uno — por eso nos tomamos el tiempo de hacerlo bien antes de lanzar la primera colección.', en: 'Each bag is made by hand, one at a time — that’s why we’re taking the time to get it right before launching the first collection.' },
+  cta_h2: { es: 'Sé la primera en saberlo', en: 'Be the first to know' },
+  cta_p: { es: 'Déjanos tu email y te avisamos en cuanto lancemos la primera colección de Hanna Reef.', en: 'Leave us your email and we’ll let you know as soon as we launch the first Hanna Reef collection.' },
+  cta_placeholder: { es: 'Tu email', en: 'Your email' },
+  cta_button: { es: 'Avisarme', en: 'Notify me' },
+  cta_success: { es: '¡Gracias! Te avisaremos en cuanto lancemos.', en: 'Thank you! We’ll let you know as soon as we launch.' }
+};
+let LANG = 'es';
+const langToggle = document.getElementById('lang-toggle');
+function applyLang(){
+  document.documentElement.lang = LANG;
+  langToggle.textContent = LANG === 'es' ? 'EN' : 'ES';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if (T[key]) el.innerHTML = T[key][LANG];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (T[key]) el.placeholder = T[key][LANG];
+  });
+}
+langToggle.addEventListener('click', ()=>{
+  LANG = LANG === 'es' ? 'en' : 'es';
+  applyLang();
+});
+
 // El vídeo del hero va en loop fijo, sin depender del scroll.
 // Solo aplicamos un ligero fundido del texto al bajar, puramente decorativo.
 const heroContent = document.querySelector('.hero-content');
