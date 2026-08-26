@@ -42,14 +42,9 @@ header{
 .nav-links a:hover{opacity:1;}
 @media(max-width:640px){.nav-links{display:none;}}
 
-/* HERO — sección alta con vídeo "pinned" que solo avanza con el scroll */
-.hero-wrap{
-  position:relative;
-  height:280vh; /* espacio de scroll durante el cual el vídeo "reproduce" */
-}
+/* HERO — vídeo fijo en loop, sin depender del scroll */
 .hero{
-  position:sticky;
-  top:0;
+  position:relative;
   height:100vh;
   overflow:hidden;
   background:var(--olive);
@@ -104,18 +99,6 @@ header{
   color:var(--cream);
   opacity:.82;
 }
-.scroll-cue{
-  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
-  z-index:2;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-  color:var(--cream);
-  opacity:.75;
-  font-size:10px;letter-spacing:.24em;text-transform:uppercase;
-  transition:opacity .4s ease;
-}
-.scroll-cue .line{width:1px;height:34px;background:currentColor;opacity:.6;animation:scrollpulse 1.8s ease-in-out infinite;}
-@keyframes scrollpulse{0%,100%{transform:scaleY(.4);opacity:.3;}50%{transform:scaleY(1);opacity:.8;}}
-
 /* SECTIONS */
 .section{padding:130px 5vw;max-width:1080px;margin:0 auto;}
 .section-eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--olive);font-weight:500;margin-bottom:22px;}
@@ -252,21 +235,18 @@ footer a:hover{color:var(--cream);}
   </nav>
 </header>
 
-<div class="hero-wrap" id="hero-wrap">
-  <section class="hero" id="hero">
-    <div class="hero-media" id="hero-media">
-      <video id="hero-video" muted playsinline preload="auto" poster="img/hero-poster.jpg">
-        <source src="img/hero-video.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="hero-scrim"></div>
-    <div class="hero-content" id="hero-content">
-      <div class="hero-logotype">HANNA<span class="reef">REEF</span></div>
-      <div class="hero-tag">Bolsos de crochet hechos a mano</div>
-    </div>
-    <div class="scroll-cue" id="scroll-cue"><span>Scroll</span><div class="line"></div></div>
-  </section>
-</div>
+<section class="hero" id="hero">
+  <div class="hero-media">
+    <video autoplay muted loop playsinline poster="img/hero-poster.jpg">
+      <source src="img/hero-video.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <div class="hero-logotype">HANNA<span class="reef">REEF</span></div>
+    <div class="hero-tag">Bolsos de crochet hechos a mano</div>
+  </div>
+</section>
 
 <section class="section manifesto" id="manifiesto">
   <div class="section-eyebrow">La marca</div>
@@ -317,38 +297,15 @@ footer a:hover{color:var(--cream);}
 </footer>
 
 <script>
-const heroWrap = document.getElementById('hero-wrap');
-const heroMedia = document.getElementById('hero-media');
-const heroContent = document.getElementById('hero-content');
-const scrollCue = document.getElementById('scroll-cue');
-const video = document.getElementById('hero-video');
-
-let videoReady = false;
-video.addEventListener('loadedmetadata', () => { videoReady = true; });
-// Aseguramos que el vídeo esté "pausado en el sitio" — solo avanza si el usuario hace scroll.
-video.addEventListener('canplay', () => { video.pause(); });
-
+// El vídeo del hero va en loop fijo, sin depender del scroll.
+// Solo aplicamos un ligero fundido del texto al bajar, puramente decorativo.
+const heroContent = document.querySelector('.hero-content');
 function onScroll(){
-  const rect = heroWrap.getBoundingClientRect();
-  const scrollable = heroWrap.offsetHeight - window.innerHeight;
-  const y = -rect.top;
-  const p = Math.min(Math.max(y / scrollable, 0), 1); // progreso 0→1 a lo largo de todo el hero-wrap
-
-  // El vídeo avanza fotograma a fotograma solo mientras el usuario desliza hacia abajo.
-  if (videoReady && video.duration) {
-    video.currentTime = p * video.duration;
-  }
-
-  // Zoom cinemático + logo desvaneciéndose en el primer tramo del scroll
-  const pIntro = Math.min(p / 0.35, 1); // el logo se disuelve en el primer 35% del recorrido
-  const scale = 1 + p * 0.15;
-  heroMedia.style.transform = `scale(${scale})`;
-  heroContent.style.transform = `translateY(${pIntro * -60}px) scale(${1 - pIntro * 0.08})`;
-  heroContent.style.opacity = String(1 - pIntro * 1.15);
-  scrollCue.style.opacity = String(1 - pIntro * 1.5);
+  const p = Math.min(window.scrollY / window.innerHeight, 1);
+  heroContent.style.transform = `translateY(${p * -40}px)`;
+  heroContent.style.opacity = String(1 - p * 1.3);
 }
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', onScroll);
 onScroll();
 </script>
 
